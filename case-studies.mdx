@@ -1,0 +1,138 @@
+---
+title: Case Studies
+description: Real examples of ventures built by Ruminado and their impact and success stories
+---
+
+Ruminado has successfully launched multiple impact-driven ventures that are making a difference while achieving sustainable growth. These case studies demonstrate our approach and results.
+
+<Columns cols={2}>
+  <Card title="EduConnect" icon="book-open" href="#educonnect">
+    Connecting rural students with quality education resources.
+  </Card>
+  <Card title="GreenCommute" icon="leaf" href="#greencommute">
+    Promoting sustainable transportation options in urban areas.
+  </Card>
+  <Card title="HealthLink" icon="heart" href="#healthlink">
+    Improving access to healthcare services for underserved communities.
+  </Card>
+  <Card title="FarmTech" icon="sprout" href="#farmtech">
+    Empowering small farmers with technology and market access.
+  </Card>
+</Columns>
+
+## EduConnect Case Study
+
+EduConnect was founded to address the educational gap in rural communities by providing access to quality learning resources.
+
+<Steps>
+  <Step title="Challenge" icon="alert-triangle">
+    Rural students lacked access to educational materials and qualified teachers.
+  </Step>
+  <Step title="Solution" icon="lightbulb">
+    We built a platform connecting students with volunteer teachers and digital resources.
+  </Step>
+  <Step title="Impact" icon="award">
+    Over 10,000 students served, with 85% improvement in learning outcomes.
+  </Step>
+  <Step title="Results" icon="trending-up">
+    Achieved profitability within 18 months, now serving 5 countries.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Technical Approach" icon="code">
+    Built with React frontend and Node.js backend, deployed on AWS for scalability.
+  </Tab>
+  <Tab title="Business Model" icon="dollar-sign">
+    Freemium model with premium features for schools and advanced analytics.
+  </Tab>
+  <Tab title="Impact Metrics" icon="bar-chart">
+    Track student engagement, learning progress, and community participation.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="React,Node.js">
+  ```javascript
+import React, { useState, useEffect } from 'react';
+
+function StudentDashboard() {
+  const [courses, setCourses] = useState([]);
+
+  useEffect(() => {
+    fetch('/api/courses')
+      .then(res => res.json())
+      .then(data => setCourses(data));
+  }, []);
+
+  return (
+    <div>
+      <h1>My Courses</h1>
+      {courses.map(course => (
+        <div key={course.id}>{course.title}</div>
+      ))}
+    </div>
+  );
+}
+
+export default StudentDashboard;
+```
+  ```javascript
+const express = require('express');
+const app = express();
+
+app.get('/api/courses', (req, res) => {
+  const courses = [
+    { id: 1, title: 'Mathematics 101', students: 245 },
+    { id: 2, title: 'Science Basics', students: 189 }
+  ];
+  res.json(courses);
+});
+
+app.listen(3000);
+```
+</CodeGroup>
+
+<Callout kind="success">
+  EduConnect demonstrates how technology can bridge educational gaps while creating sustainable business value.
+</Callout>
+
+<Expandable title="Key Learnings from EduConnect" default-open="false">
+  The importance of community engagement and localized content adaptation were crucial to the platform's success.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="What challenges did you face?" default-open="false">
+    Initial user adoption was slow due to limited internet access in rural areas.
+  </Expandable>
+  <Expandable title="How did you overcome them?" default-open="false">
+    We partnered with local governments and implemented offline-first features.
+  </Expandable>
+</ExpandableGroup>
+
+## GreenCommute Case Study
+
+GreenCommute helps urban residents reduce their carbon footprint by finding sustainable transportation alternatives.
+
+<Columns cols={3}>
+  <Card title="Problem" icon="alert-circle" href="#problem">
+    High carbon emissions from personal vehicle use in cities.
+  </Card>
+  <Card title="Solution" icon="check-circle" href="#solution">
+    AI-powered app suggesting optimal green transportation routes.
+  </Card>
+  <Card title="Impact" icon="leaf" href="#impact">
+    50,000+ users, reducing CO2 emissions by 25 tons monthly.
+  </Card>
+</Columns>
+
+````mermaid
+graph TD
+    A[User Location] --> B[Transportation Options]
+    B --> C[Bike Routes]
+    B --> D[Public Transit]
+    B --> E[Electric Scooters]
+    C --> F[Route Optimization]
+    D --> F
+    E --> F
+    F --> G[Carbon Savings]
+````

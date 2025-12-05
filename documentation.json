@@ -1,0 +1,87 @@
+{
+  "name": "Ruminado Documentation",
+  "initialRoute": "introduction",
+  "colors": {
+    "light": {
+      "brand": "#6d74e1"
+    },
+    "dark": {
+      "brand": "#6d74e1"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "star"
+              }
+            ]
+          },
+          {
+            "group": "Services",
+            "icon": "settings",
+            "pages": [
+              {
+                "title": "Services",
+                "path": "services",
+                "icon": "tool"
+              }
+            ]
+          },
+          {
+            "group": "Our Process",
+            "icon": "zap",
+            "pages": [
+              {
+                "title": "Our Process",
+                "path": "process",
+                "icon": "play"
+              }
+            ]
+          },
+          {
+            "group": "Case Studies",
+            "icon": "file-text",
+            "pages": [
+              {
+                "title": "Case Studies",
+                "path": "case-studies",
+                "icon": "award"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "Endpoints",
+            "openapi": "openapi.yaml"
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "icon": "clock",
+        "pages": [
+          {
+            "title": "Release History",
+            "path": "changelog",
+            "icon": "history"
+          }
+        ]
+      }
+    ]
+  }
+}

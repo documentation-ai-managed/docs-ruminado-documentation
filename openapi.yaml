@@ -1,0 +1,162 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Ruminado Ventures API
+  license:
+    name: MIT
+servers:
+  - url: https://api.ruminado.com/v1
+paths:
+  /ventures:
+    get:
+      summary: List all ventures in the Ruminado portfolio
+      operationId: listVentures
+      parameters:
+        - name: limit
+          in: query
+          description: How many ventures to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paged array of ventures with their details including name, description, impact metrics, and current status
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ventures'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new venture in the Ruminado portfolio with initial setup and founder information
+      operationId: createVentures
+      responses:
+        201:
+          description: Venture successfully created with assigned unique identifier and initial configuration
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ventures/{ventureId}:
+    get:
+      summary: Retrieve detailed information for a specific venture including current status, metrics, and team details
+      operationId: showVentureById
+      parameters:
+        - name: ventureId
+          in: path
+          required: true
+          description: The unique identifier of the venture to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Complete venture profile with all associated data including founders, milestones, and performance indicators
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ventures'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /founders:
+    get:
+      summary: List all founders partnered with Ruminado across various ventures
+      operationId: listFounders
+      parameters:
+        - name: status
+          in: query
+          description: Filter founders by their current partnership status
+          required: false
+          schema:
+            type: string
+            enum: [active, inactive, graduated]
+      responses:
+        200:
+          description: Array of founder profiles including their background, expertise, and associated ventures
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Founders'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Venture:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [idea, validation, development, launch, scale]
+        impact_metrics:
+          type: object
+        tag:
+          type: string
+    Ventures:
+      type: array
+      items:
+        $ref: '#/components/schemas/Venture'
+    Founder:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        expertise:
+          type: array
+          items:
+            type: string
+        ventures:
+          type: array
+          items:
+            type: integer
+    Founders:
+      type: array
+      items:
+        $ref: '#/components/schemas/Founder'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

@@ -1,0 +1,129 @@
+---
+title: Services
+description: Comprehensive overview of Ruminado's product development and venture building services
+---
+
+Ruminado offers end-to-end product development and venture building services designed specifically for impact-driven entrepreneurs. Our comprehensive approach covers everything from idea validation to market launch and scaling.
+
+<Columns cols={2}>
+  <Card title="Product Strategy" icon="target" href="#strategy">
+    Developing clear product roadmaps aligned with your mission and market needs.
+  </Card>
+  <Card title="Technical Development" icon="code" href="#development">
+    Building robust, scalable products using modern technologies and best practices.
+  </Card>
+  <Card title="Market Validation" icon="users" href="#validation">
+    Testing and refining your product with real users to ensure market fit.
+  </Card>
+  <Card title="Go-to-Market" icon="rocket" href="#launch">
+    Strategic planning and execution for successful product launches.
+  </Card>
+</Columns>
+
+## Product Strategy
+
+Our strategic planning process begins with understanding your vision and translating it into actionable product plans.
+
+<Steps>
+  <Step title="Vision Alignment" icon="eye">
+    We work with you to clearly define your mission, goals, and success metrics.
+  </Step>
+  <Step title="Market Research" icon="search">
+    Comprehensive analysis of your target market, competitors, and opportunities.
+  </Step>
+  <Step title="Roadmap Creation" icon="map">
+    Developing detailed product roadmaps with milestones and timelines.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Our strategy sessions typically last 2-4 weeks and result in a comprehensive product plan.
+</Callout>
+
+## Technical Development
+
+We build products using cutting-edge technologies and methodologies that ensure scalability and maintainability.
+
+<CodeGroup tabs="React,Node.js,Python">
+  ```javascript
+const express = require('express');
+const app = express();
+
+app.get('/ventures', (req, res) => {
+  res.json({ ventures: [] });
+});
+
+app.listen(3000, () => {
+  console.log('Server running on port 3000');
+});
+```
+  ```python
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/ventures')
+def get_ventures():
+    return jsonify({'ventures': []})
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+</CodeGroup>
+
+<Tabs>
+  <Tab title="Frontend" icon="monitor">
+    React, Next.js, and modern JavaScript frameworks for responsive user interfaces.
+  </Tab>
+  <Tab title="Backend" icon="server">
+    Node.js, Python, and cloud-native architectures for scalable APIs.
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    React Native and Flutter for cross-platform mobile applications.
+  </Tab>
+</Tabs>
+
+<Expandable title="Technology Stack Details" default-open="false">
+  We select technologies based on your specific needs, ensuring optimal performance and maintainability.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Do you provide ongoing support?" default-open="false">
+    Yes, we offer maintenance and support packages for launched products.
+  </Expandable>
+  <Expandable title="Can you integrate with existing systems?" default-open="false">
+    Absolutely, we specialize in API integrations and legacy system modernization.
+  </Expandable>
+</ExpandableGroup>
+
+## Market Validation
+
+Before full development, we validate your product concept with real users to minimize risk.
+
+<Steps>
+  <Step title="User Research" icon="users">
+    Conducting interviews and surveys with potential users.
+  </Step>
+  <Step title="Prototype Testing" icon="test-tube">
+    Creating and testing minimum viable products (MVPs).
+  </Step>
+  <Step title="Iteration" icon="refresh-cw">
+    Refining the product based on user feedback.
+  </Step>
+</Steps>
+
+## Go-to-Market Strategy
+
+Successful launches require careful planning and execution across multiple channels.
+
+<Columns cols={3}>
+  <Card title="Digital Marketing" icon="megaphone" href="#marketing">
+    SEO, content marketing, and social media strategies.
+  </Card>
+  <Card title="Partnerships" icon="handshake" href="#partnerships">
+    Building strategic alliances and distribution networks.
+  </Card>
+  <Card title="PR & Media" icon="newspaper" href="#pr">
+    Press releases, media outreach, and brand storytelling.
+  </Card>
+</Columns>
